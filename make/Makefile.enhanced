@@ -1,0 +1,116 @@
+# Enhanced Makefile with progress tracking and metrics
+# For FPGA Video Stitching Project
+
+CC=iverilog
+FLAGS=-Wall -Winfloop
+PYTHON=python3
+
+# Source files
+SOURCE_FILES= ../testbenches/top_tb.v \
+	../design/Controller.v \
+	../design/image.v \
+	../design/image2.v \
+	../design/display.v \
+	../design/RWM_1.v \
+	../design/RWM_2.v \
+	../design/camera.v \
+	../design/Grayscaler.v \
+	../design/filter5x5.v \
+	../design/keypoints.v \
+	../design/sobel_filter.v \
+	../design/descriptor.v \
+	../design/matcher.v \
+	../design/stitcher.v \
+	../testbenches/top.v
+
+DUMPFILES=../vcd/interface_tb.vcd
+OUTPUT_BIN=../outfiles/output.bin
+OUTPUT_TXT=../res/out.txt
+
+# Colors for terminal output
+RED=\033[0;31m
+GREEN=\033[0;32m
+YELLOW=\033[1;33m
+BLUE=\033[0;34m
+NC=\033[0m # No Color
+
+.PHONY: all clean create simulate monitor help convert-images analyze
+
+# Default target
+all: monitor
+
+# Show help
+help:
+	@echo "$(BLUE)===========================================$(NC)"
+	@echo "$(BLUE)   FPGA Video Stitching Build System$(NC)"
+	@echo "$(BLUE)===========================================$(NC)"
+	@echo ""
+	@echo "Available targets:"
+	@echo "  $(GREEN)make monitor$(NC)     - Run simulation with real-time progress tracking"
+	@echo "  $(GREEN)make create$(NC)      - Standard simulation (no progress tracking)"
+	@echo "  $(GREEN)make simulate$(NC)    - View waveforms in GTKWave"
+	@echo "  $(GREEN)make analyze$(NC)     - Analyze output and show statistics"
+	@echo "  $(GREEN)make clean$(NC)       - Clean all generated files"
+	@echo "  $(GREEN)make help$(NC)        - Show this help message"
+	@echo ""
+	@echo "Workflow:"
+	@echo "  1. Prepare images: $(YELLOW)python3 convert_images.py$(NC)"
+	@echo "  2. Run simulation: $(YELLOW)make monitor$(NC)"
+	@echo "  3. Generate output: $(YELLOW)python3 ../res/hexToImage.py$(NC)"
+	@echo ""
+
+# Run with monitoring
+monitor:
+	@echo "$(BLUE)Starting monitored simulation...$(NC)"
+	@$(PYTHON) monitor_simulation.py
+
+# Standard create (original)
+create:
+	@echo "$(YELLOW)Compiling Verilog design...$(NC)"
+	@$(CC) $(FLAGS) -o $(OUTPUT_BIN) $(SOURCE_FILES)
+	@echo "$(GREEN)✓ Compilation complete$(NC)"
+	@echo "$(YELLOW)Running simulation (this may take 5-10 minutes)...$(NC)"
+	@vvp $(OUTPUT_BIN)
+	@echo "$(GREEN)✓ Simulation complete$(NC)"
+
+# View waveforms
+simulate:
+	@echo "$(BLUE)Opening GTKWave...$(NC)"
+	@gtkwave $(DUMPFILES) -g
+
+# Analyze output
+analyze:
+	@echo "$(BLUE)===========================================$(NC)"
+	@echo "$(BLUE)         OUTPUT ANALYSIS$(NC)"
+	@echo "$(BLUE)===========================================$(NC)"
+	@if [ -f $(OUTPUT_TXT) ]; then \
+		lines=$$(wc -l < $(OUTPUT_TXT)); \
+		size=$$(du -h $(OUTPUT_TXT) | cut -f1); \
+		expected=607500; \
+		percent=$$(echo "scale=2; $$lines * 100 / $$expected" | bc); \
+		echo "Output file: $(OUTPUT_TXT)"; \
+		echo "Lines written: $$lines / $$expected ($$percent%)"; \
+		echo "File size: $$size"; \
+		if [ $$lines -eq $$expected ]; then \
+			echo "$(GREEN)✓ Simulation completed successfully!$(NC)"; \
+			echo "Run: python3 ../res/hexToImage.py to generate image"; \
+		else \
+			echo "$(YELLOW)⚠ Simulation incomplete$(NC)"; \
+		fi; \
+	else \
+		echo "$(RED)✗ No output file found$(NC)"; \
+	fi
+	@echo "$(BLUE)===========================================$(NC)"
+
+# Clean generated files
+clean:
+	@echo "$(YELLOW)Cleaning generated files...$(NC)"
+	@rm -f $(OUTPUT_BIN)
+	@rm -f $(OUTPUT_TXT)
+	@rm -f ../vcd/*.vcd
+	@echo "$(GREEN)✓ Clean complete$(NC)"
+
+# Convert images (wrapper for Python script)
+convert-images:
+	@echo "$(BLUE)Image Conversion Tool$(NC)"
+	@$(PYTHON) convert_images.py

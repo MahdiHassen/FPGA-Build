@@ -1,0 +1,125 @@
+FPGA Video Stitching Pipeline Metrics (Detailed)
+================================================
+
+[3] Image loading started
+[607504] Image loading completed (duration:      607501 cycles)
+[607506] Grayscale conversion started
+[1417503] Grayscale completed (duration:      809997 cycles)
+[1620007] Filtering started
+[1820008] Filtering completed (duration:      200001 cycles)
+[2026060] Keypoint detection started
+[2426412] Keypoint detection completed (duration:      400352 cycles)
+[2426472] Descriptor generation started
+[2428072] Descriptor generation completed (duration:        1600 cycles)
+[2542758] Matching started
+[2542761] First output generated
+[4972759] Stitching completed (duration:     2429998 cycles)
+
+================================================
+DETAILED PIPELINE PERFORMANCE METRICS
+================================================
+
+Total Simulation Cycles:     5430026
+Clock Frequency (assumed): 100 MHz
+Total Simulation Time: 54.30 ms
+
+================================================
+STAGE DURATION ANALYSIS (Actual Processing Time)
+================================================
+
+1. IMAGE LOADING:
+   Start Cycle:                  3
+   End Cycle:               607504
+   Total Duration:          607501 cycles
+   Active Cycles:           607501 cycles
+   Time:              6.075 ms
+   Efficiency:        100.0%
+
+2. GRAYSCALE CONVERSION:
+   Start Cycle:             607506
+   End Cycle:              1417503
+   Total Duration:          809997 cycles
+   Active Cycles:           202500 cycles
+   Time:              8.100 ms
+   Efficiency:        25.0%
+
+3. GAUSSIAN FILTERING:
+   Start Cycle:            1620007
+   End Cycle:              1820008
+   Total Duration:          200001 cycles
+   Active Cycles:           202500 cycles
+   Time:              2.000 ms
+   Efficiency:        101.2%
+
+4. KEYPOINT DETECTION:
+   Start Cycle:            2026060
+   End Cycle:              2426412
+   Total Duration:          400352 cycles
+   Active Cycles:              300 cycles
+   Time:              4.004 ms
+   Efficiency:        0.1%
+
+5. DESCRIPTOR GENERATION:
+   Start Cycle:            2426472
+   End Cycle:              2428072
+   Total Duration:            1600 cycles
+   Active Cycles:              256 cycles
+   Time:              0.016 ms
+   Efficiency:        16.0%
+
+7. FRAME STITCHING:
+   Start Cycle:            2542761
+   End Cycle:              4972759
+   Total Duration:         2429998 cycles
+   Active Cycles:          1215000 cycles
+   Time:              24.300 ms
+   Efficiency:        50.0%
+
+================================================
+PIPELINE OVERLAP ANALYSIS
+================================================
+
+Image→Grayscale Gap:           2 cycles
+Grayscale→Filter Gap:      202504 cycles
+Filter→Keypoint Gap:      206052 cycles
+
+================================================
+OVERALL PIPELINE METRICS
+================================================
+
+First Input to First Output Latency:
+  Cycles:     2542758
+  Time: 25.428 ms
+
+Total End-to-End Latency:
+  Cycles:     4972756
+  Time: 49.728 ms
+
+Output Statistics:
+  Total outputs generated:     1215000
+  Expected outputs: 1215000 (450x900x3)
+  Completion: 100.0%
+
+Output Generation Performance:
+  Throughput: 50000041.15 pixels/second
+  Rate: 0.50 outputs/cycle
+
+================================================
+PROCESSING EFFICIENCY SUMMARY
+================================================
+
+Total Active Processing Cycles:
+  Image Loading:      607501 cycles
+  Grayscale:          202500 cycles
+  Filtering:          202500 cycles
+  Keypoint Det:          300 cycles
+  Descriptor Gen:        256 cycles
+  Matching:                1 cycles
+  Stitching:         1215000 cycles
+  ----------------------------------------
+  Total Active:      2228058 cycles
+
+Overall Pipeline Efficiency: 41.0%
+
+================================================
+Metrics collection complete

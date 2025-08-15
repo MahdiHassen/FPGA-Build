@@ -1,0 +1,248 @@
+{
+  "noc_latency": {
+    "2x2": {
+      "packet_latency": {
+        "average": 16.4087,
+        "minimum": 12.0,
+        "maximum": 24.6
+      },
+      "network_latency": {
+        "average": 16.3089,
+        "minimum": 12.0,
+        "maximum": 23.2
+      },
+      "flit_latency": {
+        "average": 15.6172,
+        "minimum": 12.0,
+        "maximum": 21.2
+      },
+      "fragmentation": {
+        "average": 0.139152,
+        "minimum": 0.0,
+        "maximum": 3.25
+      },
+      "injected_packet_rate": {
+        "average": 0.0215742,
+        "minimum": 0.0,
+        "maximum": 0.0478026
+      },
+      "accepted_packet_rate": {
+        "average": 0.0215895,
+        "minimum": 0.0,
+        "maximum": 0.0705285
+      },
+      "injected_flit_rate": {
+        "average": 0.0511447,
+        "minimum": 0.0,
+        "maximum": 0.143408
+      },
+      "accepted_flit_rate": {
+        "average": 0.0511958,
+        "minimum": 0.0,
+        "maximum": 0.188954
+      },
+      "injected_packet_size_avg": 2.37065,
+      "accepted_packet_size_avg": 2.37133,
+      "hops_average": 2.55377,
+      "total_runtime": 0.271222
+    },
+    "3x3": {
+      "packet_latency": {
+        "average": 25.5814,
+        "minimum": 17.0,
+        "maximum": 46.15
+      },
+      "network_latency": {
+        "average": 25.4038,
+        "minimum": 17.0,
+        "maximum": 43.2
+      },
+      "flit_latency": {
+        "average": 24.6975,
+        "minimum": 17.0,
+        "maximum": 36.25
+      },
+      "fragmentation": {
+        "average": 0.403985,
+        "minimum": 0.0,
+        "maximum": 8.9
+      },
+      "injected_packet_rate": {
+        "average": 0.00384087,
+        "minimum": 0.0,
+        "maximum": 0.0156127
+      },
+      "accepted_packet_rate": {
+        "average": 0.00383413,
+        "minimum": 0.0,
+        "maximum": 0.0345072
+      },
+      "injected_flit_rate": {
+        "average": 0.0177123,
+        "minimum": 0.0,
+        "maximum": 0.0895175
+      },
+      "accepted_flit_rate": {
+        "average": 0.0177098,
+        "minimum": 0.0,
+        "maximum": 0.159388
+      },
+      "injected_packet_size_avg": 4.61152,
+      "accepted_packet_size_avg": 4.61898,
+      "hops_average": 3.87156,
+      "total_runtime": 0.532067
+    },
+    "4x4": {
+      "packet_latency": {
+        "average": 27.8419,
+        "minimum": 18.0,
+        "maximum": 65.45
+      },
+      "network_latency": {
+        "average": 27.5251,
+        "minimum": 18.0,
+        "maximum": 61.6
+      },
+      "flit_latency": {
+        "average": 19.9778,
+        "minimum": 12.0,
+        "maximum": 48.85
+      },
+      "fragmentation": {
+        "average": 1.56302,
+        "minimum": 0.0,
+        "maximum": 25.5
+      },
+      "injected_packet_rate": {
+        "average": 0.00277935,
+        "minimum": 0.0,
+        "maximum": 0.0116965
+      },
+      "accepted_packet_rate": {
+        "average": 0.00278191,
+        "minimum": 0.0,
+        "maximum": 0.0368887
+      },
+      "injected_flit_rate": {
+        "average": 0.0202531,
+        "minimum": 0.0,
+        "maximum": 0.140426
+      },
+      "accepted_flit_rate": {
+        "average": 0.0202709,
+        "minimum": 0.0,
+        "maximum": 0.278602
+      },
+      "injected_packet_size_avg": 7.28701,
+      "accepted_packet_size_avg": 7.28666,
+      "hops_average": 3.52443,
+      "total_runtime": 0.9414
+    }
+  },
+  "pipeline_metrics": {
+    "basic": {
+      "stages": {
+        "image_loading": {
+          "start_cycle": 3,
+          "latency_ms": 0.0
+        },
+        "grayscale": {
+          "start_cycle": 607506,
+          "latency_ms": 6.075
+        },
+        "filtering": {
+          "start_cycle": 1620007,
+          "latency_ms": 10.125
+        },
+        "keypoint": {
+          "start_cycle": 2026060,
+          "latency_ms": 4.061
+        },
+        "descriptor": {
+          "start_cycle": 2426472,
+          "latency_ms": 4.004
+        },
+        "matching": {
+          "start_cycle": 2542758,
+          "latency_ms": 1.163
+        },
+        "stitching": {
+          "start_cycle": 2542761,
+          "latency_ms": 0.0
+        }
+      },
+      "overall": {
+        "total_cycles": 5430026,
+        "clock_frequency_mhz": 100.0,
+        "total_time_ms": 54.3,
+        "total_outputs": 1215000,
+        "expected_outputs": 1215000,
+        "completion_percent": 100.0
+      },
+      "timing": {
+        "first_output_latency": {
+          "cycles": 2542758,
+          "time_ms": 25.428
+        },
+        "end_to_end_latency": {
+          "cycles": 4972756,
+          "time_ms": 49.728
+        }
+      }
+    },
+    "detailed": {
+      "stages": {
+        "image_loading": {
+          "total_duration_cycles": 607501,
+          "active_cycles": 607501,
+          "efficiency_percent": 100.0
+        },
+        "grayscale": {
+          "total_duration_cycles": 809997,
+          "active_cycles": 202500,
+          "efficiency_percent": 25.0
+        },
+        "filtering": {
+          "total_duration_cycles": 200001,
+          "active_cycles": 202500,
+          "efficiency_percent": 101.2
+        },
+        "keypoint": {
+          "total_duration_cycles": 400352,
+          "active_cycles": 300,
+          "efficiency_percent": 0.1
+        },
+        "descriptor": {
+          "total_duration_cycles": 1600,
+          "active_cycles": 256,
+          "efficiency_percent": 16.0
+        },
+        "stitching": {
+          "total_duration_cycles": 2429998,
+          "active_cycles": 1215000,
+          "efficiency_percent": 50.0
+        }
+      },
+      "overall": {
+        "total_cycles": 5430026,
+        "clock_frequency_mhz": 100.0,
+        "total_time_ms": 54.3,
+        "total_outputs": 1215000,
+        "expected_outputs": 1215000,
+        "completion_percent": 100.0,
+        "pipeline_efficiency_percent": 41.0,
+        "throughput_pixels_per_sec": 50000041.15
+      },
+      "timing": {
+        "first_output_latency": {
+          "cycles": 2542758,
+          "time_ms": 25.428
+        },
+        "end_to_end_latency": {
+          "cycles": 4972756,
+          "time_ms": 49.728
+        }
+      }
+    }
+  }
+}

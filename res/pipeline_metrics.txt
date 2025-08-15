@@ -1,0 +1,78 @@
+FPGA Video Stitching Pipeline Metrics
+=====================================
+
+[3] Image loading started
+[607506] Grayscale conversion started
+[1620007] Filtering started
+[2026060] Keypoint detection started
+[2426472] Descriptor generation started
+[2542758] Matching started
+[2542761] First output generated
+
+=====================================
+PIPELINE PERFORMANCE METRICS
+=====================================
+
+Total Simulation Cycles:     5430026
+Clock Frequency (assumed): 100 MHz
+Total Simulation Time: 54.30 ms
+
+STAGE TIMING ANALYSIS
+-------------------------------------
+Image Loading:
+  Start Cycle:           3
+  Time: 0.000 ms
+
+Grayscale Conversion:
+  Start Cycle:      607506
+  Cycles from image load:      607503
+  Latency: 6.075 ms
+
+Gaussian Filtering:
+  Start Cycle:     1620007
+  Cycles from grayscale:     1012501
+  Latency: 10.125 ms
+
+Keypoint Detection:
+  Start Cycle:     2026060
+  Cycles from filter:      406053
+  Latency: 4.061 ms
+
+Descriptor Generation:
+  Start Cycle:     2426472
+  Cycles from keypoint:      400412
+  Latency: 4.004 ms
+
+Keypoint Matching:
+  Start Cycle:     2542758
+  Cycles from descriptor:      116286
+  Latency: 1.163 ms
+
+Frame Stitching:
+  Start Cycle:     2542761
+  Cycles from matching:           3
+  Latency: 0.000 ms
+
+=====================================
+OVERALL PIPELINE METRICS
+=====================================
+
+First Input to First Output Latency:
+  Cycles:     2542758
+  Time: 25.428 ms
+
+Total End-to-End Latency:
+  Cycles:     4972756
+  Time: 49.728 ms
+
+Output Statistics:
+  Total outputs generated:     1215000
+  Expected outputs: 1215000
+  Completion: 100.0%
+
+Output Generation Rate:
+  Output cycles:     2429998
+  Rate: 0.50 outputs/cycle
+
+=====================================
+Metrics collection complete
